@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HoeCare — Premium Hoe Caring</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --dark: #1A1410;
+    --brown: #C9953A;
+    --gold: #C9953A;
+    --light-brown: #A0613A;
+    --soft: #E8DFD0;
+    --white: #FEFCF8;
+    --red: #C0392B;
+    --green: #27AE60;
+    --blue: #162084;
+    --orange: #F79A24;
+    --pink: #FF359B;
+    --black: #000000;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--black);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .logo span { color: var(--orange); }
+
+  nav .nav-links {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: #ccc;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--orange);
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  /* PAGES */
+  .page { display: none; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    color: var(--white);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--black);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    position: relative;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .hero p {
+    margin: 1.2rem auto 2rem;
+    color: #aaa;
+    max-width: 480px;
+    font-size: 1rem;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .cta-btn {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 0.9rem 2.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.8px;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+  }
+
+  .cta-btn:hover {
+    background: var(--light-brown);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  /* SERVICES */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-sub {
+    color: #888;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  .service-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .service-card.selected {
+    border-color: var(--brown);
+    background: #FFF8EE;
+  }
+
+  .service-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .service-desc { font-size: 0.82rem; color: #777; margin-bottom: 0.8rem; line-height: 1.5; }
+
+  .service-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--brown);
+  }
+
+
+  /* BOOKING FORM */
+  .booking-container {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .booking-container { grid-template-columns: 1fr; }
+  }
+
+  .form-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--soft);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    background: var(--white);
+    color: var(--dark);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--brown);
+    box-shadow: 0 0 0 3px rgba(107,63,30,0.1);
+  }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* ORDER SUMMARY */
+  .summary-card {
+    background: var(--dark);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 1.8rem;
+    position: sticky;
+    top: 80px;
+  }
+
+  .summary-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #333;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .summary-row .label { color: #aaa; }
+  .summary-row .value { font-weight: 500; }
+
+  .summary-divider {
+    border: none;
+    border-top: 1px solid #333;
+    margin: 1rem 0;
+  }
+
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .summary-downpayment {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 1.5rem;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 1rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+
+  .submit-btn:hover {
+    background: var(--light-brown);
+    color: var(--white);
+  }
+
+  /* ADMIN */
+  .admin-login {
+    max-width: 420px;
+    margin: 4rem auto;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+  }
+
+  .admin-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .admin-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .admin-header p { color: #888; font-size: 0.85rem; margin-top: 0.3rem; }
+
+  .btn-primary {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--dark); }
+
+  .btn-danger {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 0.45rem 1rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .btn-danger:hover { background: #a93226; }
+
+  .btn-success {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 0.45rem 1rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .admin-panel { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+
+  .admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--soft);
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 0.7rem 1.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: #888;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    color: var(--brown);
+    border-bottom-color: var(--brown);
+    font-weight: 600;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s; }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  th {
+    background: var(--dark);
+    color: var(--gold);
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #f0ebe4;
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #faf7f2; }
+
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .badge-pending { background: #FEF3C7; color: #92400E; }
+  .badge-confirmed { background: #D1FAE5; color: #065F46; }
+  .badge-completed { background: #DBEAFE; color: #1E40AF; }
+  .badge-cancelled { background: #FEE2E2; color: #991B1B; }
+
+  /* STATS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--gold);
+  }
+
+  .stat-label { font-size: 0.78rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--dark); margin-top: 0.2rem; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 2rem;
+    max-width: 520px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: fadeIn 0.3s;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: #888;
+    line-height: 1;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--dark);
+    color: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    z-index: 500;
+    display: none;
+    animation: slideUp 0.3s;
+    border-left: 4px solid var(--gold);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #aaa;
+  }
+
+  .empty-state .icon { font-size: 3rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Hoe<span>Care</span></div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" onclick="showPage('booking')">Book Now</button>
+    <button class="nav-btn" onclick="showPage('admin')">Admin</button>
+  </div>
+</nav>
+
+<!-- ======================== HOME PAGE ======================== -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <h1>Your Hoes Deserves<br><em>Royal Services</em></h1>
+    <p>Professional hoe fucking. Book your slot in minutes.</p>
+    <button class="cta-btn" onclick="showPage('booking')">Book a Hoe →</button>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Our Services</div>
+    <div class="section-sub">Choose from our range of professional hoe care services</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🥰</div>
+        <div class="service-name">Romansa</div>
+        <div class="service-desc">Intense emotional attraction, affectionate behavior, and passionate connection shared between two people in a loving relationship</div>
+        <div class="service-price">₱1,000</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🍆</div>
+        <div class="service-name">BJ</div>
+        <div class="service-desc">Deep oral sex designed to bypass the gag reflex.</div>
+        <div class="service-price">₱3,500</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🫦</div>
+        <div class="service-name">Smooth Sex</div>
+        <div class="service-desc">Gentle, tender, and continuous intimate experience characterized by a flowing, relaxed, and deeply connected pace, often described as a sensual or "vanilla" approach that avoids intense, aggressive, or rough physical actions.</div>
+        <div class="service-price">₱5,000</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🥵</div>
+        <div class="service-name">Hard Fuck</div>
+        <div class="service-desc">Intense, vigorous, and forceful sexual intercourse, often characterized by deep penetration and energetic movements.</div>
+        <div class="service-price">₱8,000</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== BOOKING PAGE ======================== -->
+<div id="page-booking" class="page">
+  <div class="section">
+    <div class="section-title">Book a Service</div>
+    <div class="section-sub">Select a service, fill in your details, and confirm your slot</div>
+
+    <!-- Service Picker -->
+    <div style="margin-bottom: 2rem;">
+      <label style="text-transform:uppercase; font-size:0.8rem; font-weight:600; margin-bottom:0.8rem; display:block;">1. Choose Your Service</label>
+      <div class="services-grid" id="booking-services">
+        <div class="service-card" onclick="selectService(this,'Romansa',1000.00,45)">
+          <div class="service-icon">🥰</div>
+          <div class="service-name">Romansa</div>
+          <div class="service-desc">Intense emotional attraction, affectionate behavior, and passionate connection shared between two people in a loving relationship</div>
+          <div class="service-price">₱1,000</div>
+        </div>
+        <div class="service-card" onclick="selectService(this,'BJ',3500.00,90)">
+          <div class="service-icon">🍆</div>
+          <div class="service-name">BJ</div>
+          <div class="service-desc">Deep oral sex designed to bypass the gag reflex.</div>
+          <div class="service-price">₱3,500</div>
+        </div>
+        <div class="service-card" onclick="selectService(this,'Smooth Sex',5000.00,180)">
+          <div class="service-icon">🫦</div>
+          <div class="service-name">Smooth Sex</div>
+          <div class="service-desc">Gentle, tender, and continuous intimate experience characterized by a flowing, relaxed, and deeply connected pace, often described as a sensual or "vanilla" approach that avoids intense, aggressive, or rough physical actions.</div>
+          <div class="service-price">₱5,000</div>
+        </div>
+        <div class="service-card" onclick="selectService(this,'Hard Fuck',8000.00,150)">
+          <div class="service-icon">🥵</div>
+          <div class="service-name">Hard Fuck</div>
+          <div class="service-desc">Intense, vigorous, and forceful sexual intercourse, often characterized by deep penetration and energetic movements.</div>
+          <div class="service-price">₱8,000</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom: 2rem;"></div>
+        <label style="text-transform:uppercase; font-size:0.8rem; font-weight:600; margin-bottom:0.8rem; display:block;">2. Choose Gender</label>
+      <div class="services-grid" id="booking-gender">
+        <div class="service-card" onclick="selectGender(this,'MALE')">
+          <div class="service-icon">♂</div>
+          <div class="service-name">MALE</div>
+        </div>
+        <div class="service-card" onclick="selectGender(this,'FEMALE')">
+          <div class="service-icon">♀</div>
+          <div class="service-name">FEMALE</div>
+        </div>
+        <div class="service-card" onclick="selectGender(this,'GAY')">
+          <div class="service-icon">🌈</div>
+          <div class="service-name">GAY</div>
+        </div>
+        <div class="service-card" onclick="selectGender(this,'LESBIAN')">
+          <div class="service-icon">⚢</div>
+          <div class="service-name">LESBIAN</div>
+        </div>
+      </div>
+    </div>
+
+<div class="booking-container">
+      <!-- FORM -->
+      <div>
+        <div class="form-card">
+          <div class="form-title">3. Customer Details</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="b-fname" placeholder="Juan">
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="b-lname" placeholder="Dela Cruz">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="b-phone" placeholder="09XX XXX XXXX">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="b-email" placeholder="juan@email.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" id="b-address" placeholder="Street, Barangay, City">
+          </div>
+        </div>
+
+        <div class="form-card" style="margin-top: 1.2rem;">
+          <div class="form-title">4. Appointment Details</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred Date *</label>
+              <input type="date" id="b-date">
+            </div>
+            <div class="form-group">
+              <label>Preferred Time *</label>
+              <select id="b-time">
+                <option value="">— Select Time —</option>
+                <option>8:00 PM</option>
+                <option>9:00 PM</option>
+                <option>10:00 PM</option>
+                <option>11:00 PM</option>
+                <option>1:00 AM</option>
+                <option>2:00 AM</option>
+                <option>3:00 AM</option>
+                <option>4:00 AM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Special Instructions</label>
+            <textarea id="b-notes" placeholder=""></textarea>
+          </div>
+          <div class="form-group">
+            <label>Down Payment Method</label>
+            <select id="b-payment">
+              <option value="">— Select Payment Method —</option>
+              <option>GCash</option>
+              <option>Maya</option>
+              <option>Cash before Service</option>
+              <option>Bank Transfer</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div>
+        <div class="summary-card">
+          <div class="summary-title">📋 Booking Summary</div>
+          <div class="summary-row">
+            <span class="label">Service</span>
+            <span class="value" id="sum-service">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="label">Gender</span>
+            <span class="value" id="sum-gender">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="label">Price</span>
+            <span class="value" id="sum-price">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="label">Date & Time</span>
+            <span class="value" id="sum-datetime">—</span>
+          </div>
+          <hr class="summary-divider">
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="sum-total">₱0</span>
+          </div>
+          <div class="summary-downpayment">
+            <span>Down Payment (50%)</span>
+            <span id="sum-dp">₱0</span>
+          </div>
+          <div class="summary-downpayment">
+            <span>Balance on Pickup</span>
+            <span id="sum-balance">₱0</span>
+          </div>
+          <button class="submit-btn" onclick="submitBooking()">Confirm Booking ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== ADMIN PAGE ======================== -->
+<div id="page-admin" class="page">
+
+  <!-- LOGIN -->
+  <div id="admin-login-wrap">
+    <div class="admin-login">
+      <div class="admin-header">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem;">🔐</div>
+        <h2>Admin Login</h2>
+        <p>HoeCare Management Portal</p>
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="admin-user" placeholder="admin">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="admin-pass" placeholder="••••••">
+      </div>
+      <button class="btn-primary" style="width:100%; padding: 0.9rem;" onclick="adminLogin()">Login to Dashboard</button>
+      <p style="margin-top:0.8rem; font-size:0.75rem; color:#aaa; text-align:center;"></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="admin-dashboard" style="display:none;">
+    <div class="admin-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+        <div>
+          <h2 style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700;">Admin Dashboard</h2>
+          <p style="color:#888; font-size:0.85rem;">HoeCare Management Portal</p>
+        </div>
+        <button class="btn-danger" onclick="adminLogout()">Logout</button>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <!-- TABS -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('bookings')">📋 Bookings</button>
+        <button class="tab-btn" onclick="switchTab('customers')">👥 Customers</button>
+      </div>
+
+      <!-- BOOKINGS TAB -->
+      <div id="tab-bookings" class="tab-content active">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <strong style="font-family:'Playfair Display',serif;">All Bookings</strong>
+          <input type="text" id="search-bookings" placeholder="Search bookings..." style="width:220px;" oninput="renderBookings()">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Service</th>
+                <th>GENDER</th>
+                <th>Date & Time</th>
+                <th>Total</th>
+                <th>Down Payment</th>
+                <th>Payment Method</th>
+                <th>Notes</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CUSTOMERS TAB -->
+      <div id="tab-customers" class="tab-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <strong style="font-family:'Playfair Display',serif;">Customer Records</strong>
+          <button class="btn-primary" onclick="openAddCustomerModal()">+ Add Customer</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Total Bookings</th>
+                <th>Total Spent</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ADD CUSTOMER MODAL -->
+<div class="modal-overlay" id="add-customer-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add New Customer</div>
+      <button class="close-btn" onclick="closeModal('add-customer-modal')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name *</label>
+        <input type="text" id="ac-fname" placeholder="Juan">
+      </div>
+      <div class="form-group">
+        <label>Last Name *</label>
+        <input type="text" id="ac-lname" placeholder="Dela Cruz">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone Number *</label>
+      <input type="tel" id="ac-phone" placeholder="09XX XXX XXXX">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="ac-email" placeholder="juan@email.com">
+    </div>
+    <div class="form-group">
+      <label>Address</label>
+      <input type="text" id="ac-address" placeholder="Street, Barangay, City">
+    </div>
+    <button class="btn-primary" style="width:100%; padding: 0.85rem;" onclick="addCustomer()">Save Customer</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===================== DATA =====================
+  let bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+  let customers = JSON.parse(localStorage.getItem('customers') || '[]');
+
+  // Seed sample data if empty
+  if (bookings.length === 0) {
+    bookings = [
+      { id: 'SC001', fname: 'Maria', lname: 'Santos', phone: '09171234567', email: 'maria@email.com', address: 'Brgy. 76, Davao City', service: 'Deep Throat', price: 280, pairs: 2, total: 560, dp: 280, balance: 280, paymentMethod: 'GCash', shoetype: 'Sneakers / Rubber Shoes', date: '2026-04-08', time: '10:00 AM', notes: 'Muddy soles', status: 'confirmed', createdAt: new Date().toISOString() },
+      { id: 'SC002', fname: 'Jose', lname: 'Reyes', phone: '09281234567', email: '', address: 'Toril, Davao City', service: 'Basic Sex', price: 150, pairs: 1, total: 150, dp: 75, balance: 75, paymentMethod: 'Cash before Service', shoetype: 'Leather Dress Shoes', date: '2026-04-09', time: '2:00 PM', notes: '', status: 'pending', createdAt: new Date().toISOString() },
+    ];
+    saveData();
+  }
+
+  if (customers.length === 0) {
+    customers = [
+      { id: 'C001', fname: 'Maria', lname: 'Santos', phone: '09171234567', email: 'maria@email.com', address: 'Brgy. 76, Davao City' },
+      { id: 'C002', fname: 'Jose', lname: 'Reyes', phone: '09281234567', email: '', address: 'Toril, Davao City' },
+    ];
+    saveData();
+  }
+
+  function saveData() {
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+    localStorage.setItem('customers', JSON.stringify(customers));
+  }
+
+  // ===================== BOOKING =====================
+  let selectedService = null;
+  let selectedGender = null;
+
+  function selectService(el, name, price, mins) {
+    document.querySelectorAll('#booking-services .service-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedService = { name, price, mins };
+    updateSummary();
+  }
+
+  function selectGender(el, gender) {
+  document.querySelectorAll('#booking-gender .service-card')
+    .forEach(c => c.classList.remove('selected'));
+
+  el.classList.add('selected');
+  selectedGender = gender;
+  updateSummary();
+}
+
+  function updateSummary() {
+    const pairs = 1;
+    const date = document.getElementById('b-date').value;
+    const time = document.getElementById('b-time').value;
+
+    document.getElementById('sum-service').textContent = selectedService ? selectedService.name : '—';
+    document.getElementById('sum-price').textContent = selectedService ? '₱' + selectedService.price : '—';
+    document.getElementById('sum-datetime').textContent = date && time ? date + ' ' + time : '—';
+    document.getElementById('sum-gender').textContent = selectedGender || '—';
+
+    if (selectedService) {
+      const total = selectedService.price;
+      const dp = total * 0.5;
+      document.getElementById('sum-total').textContent = '₱' + total.toFixed(2);
+      document.getElementById('sum-dp').textContent = '₱' + dp.toFixed(2);
+      document.getElementById('sum-balance').textContent = '₱' + dp.toFixed(2);
+    }
+  }
+
+  ['b-date','b-time'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateSummary);
+  });
+
+  function submitBooking() {
+  const fname = document.getElementById('b-fname').value.trim();
+  const lname = document.getElementById('b-lname').value.trim();
+  const phone = document.getElementById('b-phone').value.trim();
+  const date = document.getElementById('b-date').value;
+  const time = document.getElementById('b-time').value;
+
+  if (!fname || !lname || !phone || !date || !time || !selectedService) {
+    showToast('⚠️ Please fill in all required fields and select a service.');
+    return;
+  }
+
+  const pairs = 1; // ✅ FIXED
+  const total = selectedService.price * pairs;
+  const dp = total * 0.5;
+
+ const booking = {
+  id: 'SC' + String(bookings.length + 1).padStart(3, '0'),
+  fname, lname, phone,
+  email: document.getElementById('b-email').value.trim(),
+  address: document.getElementById('b-address').value.trim(),
+  service: selectedService.name,
+
+  gender: selectedGender,
+
+  price: selectedService.price,
+  total,
+  dp,
+  balance: dp,
+  paymentMethod: document.getElementById('b-payment').value,
+  date,
+  time,
+  notes: document.getElementById('b-notes').value.trim(),
+  status: 'pending',
+  createdAt: new Date().toISOString()
+};
+
+  bookings.push(booking);
+  saveData();
+
+  // ✅ refresh admin dashboard instantly
+  renderBookings();
+  renderStats();
+
+  showToast('✅ Booking confirmed!');
+}
+
+    // reset form
+    ['b-fname','b-lname','b-phone','b-email','b-address','b-date','b-notes']
+  .forEach(id => document.getElementById(id).value = '');
+    ['b-time','b-payment'].forEach(id => document.getElementById(id).selectedIndex = 0);
+    document.getElementById('b-pairs').value = 1;
+    document.querySelectorAll('#booking-services .service-card').forEach(c => c.classList.remove('selected'));
+    selectedService = null;
+    selectGender = null;
+    updateSummary();
+  
+
+  // ===================== ADMIN =====================
+  function adminLogin() {
+    const u = document.getElementById('admin-user').value;
+    const p = document.getElementById('admin-pass').value;
+    if (u === 'admin' && p === 'hoecare123') {
+      document.getElementById('admin-login-wrap').style.display = 'none';
+      document.getElementById('admin-dashboard').style.display = 'block';
+      renderStats();
+      renderBookings();
+      renderCustomers();
+    } else {
+      showToast('❌ Invalid credentials. Try admin / hoecare123');
+    }
+  }
+
+  function adminLogout() {
+    document.getElementById('admin-login-wrap').style.display = 'block';
+    document.getElementById('admin-dashboard').style.display = 'none';
+    document.getElementById('admin-user').value = '';
+    document.getElementById('admin-pass').value = '';
+  }
+
+  function renderStats() {
+    const total = bookings.length;
+    const revenue = bookings.reduce((s, b) => s + b.total, 0);
+    const dp = bookings.reduce((s, b) => s + b.dp, 0);
+    const pending = bookings.filter(b => b.status === 'pending').length;
+    document.getElementById('stats-grid').innerHTML = `
+      <div class="stat-card"><div class="stat-label">Total Bookings</div><div class="stat-value">${total}</div></div>
+      <div class="stat-card"><div class="stat-label">Total Revenue</div><div class="stat-value">₱${revenue.toLocaleString()}</div></div>
+      <div class="stat-card"><div class="stat-label">Down Payments</div><div class="stat-value">₱${dp.toLocaleString()}</div></div>
+      <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value">${pending}</div></div>
+      <div class="stat-card"><div class="stat-label">Customers</div><div class="stat-value">${customers.length}</div></div>
+    `;
+  }
+
+  function renderBookings() {
+    const q = (document.getElementById('search-bookings').value || '').toLowerCase();
+    const filtered = bookings.filter(b =>
+      `${b.fname} ${b.lname} ${b.phone} ${b.service} ${b.id}`.toLowerCase().includes(q)
+    );
+    const tbody = document.getElementById('bookings-tbody');
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="12"><div class="empty-state"><div class="icon">📭</div><div>No bookings found</div></div></td></tr>';
+      return;
+    }
+    tbody.innerHTML = filtered.map(b => `
+      <tr>
+        <td><strong>${b.id}</strong></td>
+        <td>${b.fname} ${b.lname}</td>
+        <td>${b.phone}</td>
+        <td>${b.service}</td>
+        <td>${b.gender || '—'}</td>
+        <td>${b.date}<br><small style="color:#888">${b.time}</small></td>
+        <td>₱${b.total}</td>
+        <td>₱${b.dp}</td>
+        <td>${b.paymentMethod || '—'}</td>
+        <td>${b.notes || '—'}</td>
+        <td><span class="badge badge-${b.status}">${b.status}</span></td>
+        <td style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+  ${b.status === 'pending' ? `<button class="btn-success" onclick="updateStatus('${b.id}','confirmed')">Confirm</button>` : ''}
+  ${b.status === 'confirmed' ? `<button class="btn-primary" onclick="updateStatus('${b.id}','completed')">Done</button>` : ''}
+  ${b.status !== 'cancelled' && b.status !== 'completed' ? `<button class="btn-danger" onclick="updateStatus('${b.id}','cancelled')">Cancel</button>` : ''}
+
+  <!-- ✅ DELETE BUTTON (if completed OR cancelled) -->
+  ${b.status === 'completed' || b.status === 'cancelled' ? `<button class="btn-danger" onclick="deleteBooking('${b.id}')">Delete</button>` : ''}
+</td>
+      </tr>
+    `).join('');
+  }
+
+  function updateStatus(id, status) {
+    const b = bookings.find(b => b.id === id);
+    if (b) {
+      b.status = status;
+      saveData();
+      renderStats();
+      renderBookings();
+      showToast('✅ Booking ' + id + ' marked as ' + status);
+    }
+  }
+
+  function deleteBooking(id) {
+  const b = bookings.find(b => b.id === id);
+  const msg = b && b.status === 'cancelled' 
+    ? 'Permanently delete this cancelled booking?' 
+    : 'Delete this completed booking?';
+  
+  if (!confirm(msg)) return;
+
+  bookings = bookings.filter(b => b.id !== id);
+  saveData();
+  renderBookings();
+  renderStats();
+  showToast('🗑️ Booking deleted.');
+}
+
+  function renderCustomers() {
+    const tbody = document.getElementById('customers-tbody');
+    if (!customers.length) {
+      tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="icon">👥</div><div>No customers yet</div></div></td></tr>';
+      return;
+    }
+    tbody.innerHTML = customers.map((c, i) => {
+      const cBooks = bookings.filter(b => b.phone === c.phone);
+      const spent = cBooks.reduce((s, b) => s + b.total, 0);
+      return `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${c.fname} ${c.lname}</strong></td>
+          <td>${c.phone}</td>
+          <td>${c.email || '—'}</td>
+          <td>${c.address || '—'}</td>
+          <td>${cBooks.length}</td>
+          <td>₱${spent.toLocaleString()}</td>
+          <td><button class="btn-danger" onclick="deleteCustomer('${c.id}')">Delete</button></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function deleteCustomer(id) {
+    if (!confirm('Delete this customer?')) return;
+    customers = customers.filter(c => c.id !== id);
+    saveData();
+    renderCustomers();
+    renderStats();
+    showToast('🗑️ Customer removed.');
+  }
+
+  function openAddCustomerModal() {
+    document.getElementById('add-customer-modal').classList.add('open');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function addCustomer() {
+    const fname = document.getElementById('ac-fname').value.trim();
+    const lname = document.getElementById('ac-lname').value.trim();
+    const phone = document.getElementById('ac-phone').value.trim();
+    if (!fname || !lname || !phone) { showToast('⚠️ Name and phone are required.'); return; }
+    const id = 'C' + String(customers.length + 1).padStart(3, '0');
+    customers.push({
+      id, fname, lname, phone,
+      email: document.getElementById('ac-email').value.trim(),
+      address: document.getElementById('ac-address').value.trim()
+    });
+    saveData();
+    closeModal('add-customer-modal');
+    renderCustomers();
+    renderStats();
+    ['ac-fname','ac-lname','ac-phone','ac-email','ac-address'].forEach(i => document.getElementById(i).value = '');
+    showToast('✅ Customer added successfully!');
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+    if (tab === 'bookings') renderBookings();
+    if (tab === 'customers') renderCustomers();
+  }
+
+  // ===================== NAV =====================
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    event.target.classList.add('active');
+    if (name === 'booking') updateSummary();
+  }
+
+  // ===================== TOAST =====================
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3500);
+  }
+
+  // Set min date for booking
+  document.getElementById('b-date').min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
